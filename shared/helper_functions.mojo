@@ -52,6 +52,29 @@ def safeAccessIndex(indices: List[Int], array: List[String]) -> String:
     return String(array[i][byte=j])
 
 
+def swap_graphemes(s: String, idx1: Int, idx2: Int) -> String:
+    if idx1 == idx2:
+        return s
+
+    var parts = List[String]()
+    for g in s.graphemes():
+        parts.append(String(g))
+
+    var n = len(parts)
+    if idx1 < 0 or idx2 < 0 or idx1 >= n or idx2 >= n:
+        return s
+
+    if idx1 != idx2:
+        var tmp = parts[idx1].copy()
+        parts[idx1] = parts[idx2].copy()
+        parts[idx2] = tmp^
+
+    var result = String("")
+    for p in parts:
+        result += p
+    return result^
+
+
 def printSolution1[T: Writable](result: T):
     print("🎄 P1 Solution: " + String(result) + " 🎄")
 

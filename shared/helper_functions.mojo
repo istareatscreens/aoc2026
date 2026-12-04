@@ -44,12 +44,12 @@ def withinRange(value: Int, range: List[Int]) -> Bool:
     return range[1] >= value and range[0] <= value
 
 
-def safeAccessIndex(indices: List[Int], array: List[String]) -> String:
+def safeAccessIndex(indices: List[Int], array: List[List[String]]) -> String:
     var i = indices[0]
     var j = indices[1]
-    if i < 0 or j < 0 or i >= len(array) or j >= array[i].byte_length():
+    if i < 0 or j < 0 or i >= len(array) or j >= len(array[i]):
         return ACCESS_ERROR
-    return String(array[i][byte=j])
+    return array[i][j]
 
 
 def swap_graphemes(s: String, idx1: Int, idx2: Int) -> String:
